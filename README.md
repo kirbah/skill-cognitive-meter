@@ -45,13 +45,17 @@ The tool grades your skill layout across seven standard cognitive dimensions:
 ## How to Use It
 
 ### 1. Setup
-Copy the `skill-cognitive-meter` directory into your local skills folder (e.g., where you keep your `.claude` or agent configurations).
+Run the following command to install the skill:
+
+```bash
+npx skills add kirbah/skill-cognitive-meter
+```
 
 ### 2. Execute the Analyzer in Claude
 Ask Claude to load the skill and run it against the target skill file you want to evaluate. 
 
 **Example Prompt:**
-> "Use the cognitive-meter skill to analyze my custom web-search skill located at `skills/web-search/SKILL.md`."
+> "Use the /cognitive-meter skill to analyze my custom web-search skill located at `skills/web-search/SKILL.md`."
 
 The system generates two artifact files in your output directory:
 * `output/runs/<run_id>/<skill_name>_complexity.md` (Detailed written narrative)
@@ -81,5 +85,4 @@ Open `pages/index.html` (or your local build output) in any browser to interacti
     │       │   └── report-template.html
     │       └── scripts/
     │           └── build_report.py # Generates the integrated visual report
-    └── .claude/                    # Platform alignment configurations
 ```
