@@ -62,7 +62,8 @@ The system generates two artifact files in your output directory:
 * `output/runs/<run_id>/<skill_name>_narrative.json` (Structured metric points)
 
 ### 3. Build the Visual Report
-Use the built-in Python builder to merge your analysis runs into the interactive HTML template:
+Skill runs report generation automatically after the skill execution.
+You may re-run it manually. Use the built-in Python builder to merge your analysis runs into the interactive HTML template:
 ```bash
 python skills/skill-cognitive-meter/scripts/build_report.py
 ```
