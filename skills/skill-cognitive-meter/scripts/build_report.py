@@ -5,13 +5,29 @@ from pathlib import Path
 
 def main():
     # Resolve project root relative to the script position
-    # Script location: <root>/skills/skill-cognitive-meter/scripts/build_report.py
+    # Resolve paths relative to the script position
     script_path = Path(__file__).resolve()
-    root = script_path.parents[3]
     
+    # 1. Locate the skill directory (skill-cognitive-meter) and its template
+    skill_dir = script_path.parents[1] 
+    template_path = skill_dir / "assets" / "report-template.html"
+    
+    # 2. Dynamically determine the workspace root
+    # Supports: <root>/<agent_dir>/skills/skill-cognitive-meter
+    # Supports: <root>/skills/skill-cognitive-meter
+    skills_dir = skill_dir.parent
+    agent_dir = skills_dir.parent
+    
+    # If the parent of 'skills' is a hidden config folder (starts with '.'),
+    # the workspace root is one level up. Otherwise, that parent directory is the root.
+    if agent_dir.name.startswith('.'):
+        root = agent_dir.parent
+    else:
+        root = agent_dir
+    
+    # 3. Define paths relative to the resolved workspace root
     runs_dir = root / "output" / "runs"
-    template_path = root / "skills" / "skill-cognitive-meter" / "assets" / "report-template.html"
-    output_path = root / "pages" / "index.html"
+    output_path = root / "output" / "pages" / "index.html"
     
     print(f"Project root resolved to: {root}")
     print(f"Scanning run data in: {runs_dir}")
@@ -105,7 +121,7 @@ def main():
         # Ensure pages directory exists
         output_path.parent.mkdir(parents=True, exist_ok=True)
         
-        # Write to pages/index.html
+        # Write to output/pages/index.html
         with open(output_path, 'w', encoding='utf-8') as f:
             f.write(final_html)
             
